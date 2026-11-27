@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <title>HK 裝修法規與 MEP 速查</title>
+
+  <!-- PWA / 手機加入主畫面友善設定 -->
+  <meta name="description" content="香港商業辦公室及住宅裝修工程（Fit-out & MEP）政府法規、作業守則與大廈公約現場速查知識庫" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="HK 裝修速查" />
+  <meta name="format-detection" content="telephone=no" />
+
+  <!-- 內嵌高對比 SVG 圖示 -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='28' fill='%23facc15'%3EHK%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%230f172a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='72' fill='%23facc15'%3EHK%3C/text%3E%3C/svg%3E" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: [
+              '-apple-system',
+              'BlinkMacSystemFont',
+              '"PingFang HK"',
+              '"Noto Sans TC"',
+              '"Microsoft JhengHei"',
+              'sans-serif'
+            ]
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .safe-top {
+      padding-top: max(0.75rem, env(safe-area-inset-top));
+    }
+    .safe-bottom {
+      padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+    }
+
+    mark.hl {
+      background-color: #fde047;
+      color: #0f172a;
+      padding: 0 2px;
+      border-radius: 3px;
+      font-weight: 800;
+    }
+
+    input[type="search"] {
+      font-size: 16px;
+    }
+  </style>
+</head>
+
+<body class="bg-slate-200 text-slate-900 antialiased selection:bg-yellow-300 selection:text-slate-950 min-h-screen flex flex-col">
+
+  <!-- 頂部固定深色搜尋與篩選列 (Sticky Header) -->
+  <header class="sticky top-0 z-40 bg-slate-950 text-white shadow-lg border-b border-slate-800 safe-top">
+    <div class="max-w-2xl mx-auto px-3 pb-2.5 space-y-2">
+
+      <!-- 標題列與適用物業切換 -->
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-yellow-400 text-slate-950 font-black text-sm shrink-0">
+            HK
+          </span>
+          <div class="min-w-0">
+            <h1 class="text-base font-extrabold tracking-tight truncate leading-tight">
+              HK 裝修法規與 MEP 速查
+            </h1>
+            <p class="text-[11px] text-slate-400 truncate leading-tight">
+              地盤現場快速檢索 · Fit-out &amp; MEP
+            </p>
+          </div>
+        </div>
+
+        <!-- 適用物業篩選 (全部 / Office / 住宅) -->
+        <div id="scopeFilter" class="flex items-center bg-slate-900 p-0.5 rounded-lg border border-slate-700 shrink-0" role="group" aria-label="適用物業篩選">
+          <button type="button" data-scope="ALL" class="scope-btn px-2.5 py-1.5 text-xs font-bold rounded-md transition-colors bg-yellow-400 text-slate-950">
+            全部
+          </button>
+          <button type="button" data-scope="Office" class="scope-btn px-2.5 py-1.5 text-xs font-bold rounded-md transition-colors text-slate-300 hover:text-white">
+            Office
+          </button>
+          <button type="button" data-scope="Residential" class="scope-btn px-2.5 py-1.5 text-xs font-bold rounded-md transition-colors text-slate-300 hover:text-white">
+            住宅
+          </button>
+        </div>
+      </div>
+
+      <!-- 即時關鍵字搜尋框 -->
+      <div class="relative">
+        <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+        </span>
+        <input
+          id="searchInput"
+          type="search"
+          inputmode="search"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="搜尋法例 (Cap.123 / WR1 / EE4)、尺寸、關鍵字..."
+          class="w-full h-11 pl-10 pr-10 rounded-xl bg-slate-900 border-2 border-slate-700 text-white placeholder-slate-400 font-medium focus:outline-none focus:border-yellow-400 transition-colors"
+        />
+        <button
+          id="clearSearchBtn"
+          type="button"
+          aria-label="清除搜尋"
+          class="hidden absolute inset-y-0 right-0 flex items-center pr-3 text-slate-300 hover:text-white active:scale-95"
+        >
+          <span class="w-6 h-6 rounded-full bg-slate-700 flex items-center justify-center text-xs font-bold">✕</span>
+        </button>
+      </div>
+
+      <!-- 主管部門篩選列 (BD / EMSD / FSD / WSD / EPD / DMC) -->
+      <div class="flex items-center gap-1.5">
+        <span class="text-[11px] font-bold text-slate-400 shrink-0">部門</span>
+        <nav id="deptFilter" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 flex-1" aria-label="主管部門篩選">
+          <!-- JS 動態渲染 -->
+        </nav>
+      </div>
+
+      <!-- 工程範疇篩選列 (結構與間隔 / 電力 / 冷氣通風 / 消防 / 給排水 / 環保噪音 / 大廈管理) -->
+      <div class="flex items-center gap-1.5">
+        <span class="text-[11px] font-bold text-slate-400 shrink-0">範疇</span>
+        <nav id="tradeFilter" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 flex-1" aria-label="工程範疇篩選">
+          <!-- JS 動態渲染 -->
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- 狀態列：結果數量、重設與全部展開/收合 -->
+  <div class="max-w-2xl w-full mx-auto px-3 pt-3 pb-1 flex items-center justify-between gap-2 text-xs font-bold text-slate-700">
+    <div id="resultSummary" class="truncate">載入資料中...</div>
+    <div class="flex items-center gap-2 shrink-0">
+      <button
+        id="resetFiltersBtn"
+        type="button"
+        class="hidden px-2.5 py-1 rounded-md bg-slate-300 text-slate-900 hover:bg-slate-400 active:scale-95 transition"
+      >
+        重設篩選
+      </button>
+      <button
+        id="toggleAllBtn"
+        type="button"
+        class="px-2.5 py-1 rounded-md bg-white border border-slate-300 text-slate-800 shadow-sm active:scale-95 transition"
+      >
+        全部收合
+      </button>
+    </div>
+  </div>
+
+  <!-- 主內容區：高對比卡片列表 -->
+  <main id="cardContainer" class="max-w-2xl w-full mx-auto px-3 py-2 space-y-3 flex-1 safe-bottom" aria-live="polite">
+    <!-- JS 動態渲染卡片 -->
+  </main>
+
+  <!-- 單手返回頂部浮動按鈕 -->
+  <button
+    id="scrollTopBtn"
+    type="button"
+    aria-label="返回頂部"
+    class="hidden fixed right-4 bottom-6 z-30 w-12 h-12 rounded-full bg-slate-950 text-yellow-400 border-2 border-yellow-400 shadow-xl flex items-center justify-center active:scale-90 transition"
+  >
+    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+  <!-- 載入同目錄知識庫資料檔（附版本參數避免瀏覽器快取舊版） -->
+  <script src="./data.js?v=5"></script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const DEPARTMENTS = [
+        { key: 'ALL', label: '全部' },
+        { key: 'PM', label: 'PM實務' },
+        { key: 'CRAFT', label: '工藝材料' },
+        { key: 'BD', label: 'BD 屋宇署' },
+        { key: 'EMSD', label: 'EMSD 機電署' },
+        { key: 'FSD', label: 'FSD 消防處' },
+        { key: 'WSD', label: 'WSD 水務署' },
+        { key: 'EPD', label: 'EPD 環保署' },
+        { key: 'LD', label: 'LD 勞工處' },
+        { key: 'DMC', label: 'DMC 大廈公約' },
+        { key: 'MEP', label: 'MEP 機電' },
+        { key: 'Builder', label: 'Builder 工藝' }
+      ];
+
+      const TRADES = [
+        { key: 'ALL', label: '全部範疇' },
+        { key: 'PM實務', label: 'PM實務' },
+        { key: '結構與間隔', label: '結構與間隔' },
+        { key: '泥水防水', label: '泥水防水' },
+        { key: '木工間隔', label: '木工間隔' },
+        { key: '油漆天花', label: '油漆天花' },
+        { key: '電力', label: '電力' },
+        { key: '冷氣通風', label: '冷氣通風' },
+        { key: '消防', label: '消防' },
+        { key: '給排水', label: '給排水' },
+        { key: '環保噪音', label: '環保噪音' },
+        { key: '職安健', label: '職安健' },
+        { key: '大廈管理', label: '大廈管理' }
+      ];
+
+      // 主管部門 / 分類高對比徽章樣式
+      const DEPT_STYLES = {
+        PM:      'bg-sky-700 text-white border-sky-800',
+        CRAFT:   'bg-teal-700 text-white border-teal-800',
+        BD:      'bg-blue-700 text-white border-blue-800',
+        EMSD:    'bg-amber-500 text-slate-950 border-amber-600',
+        FSD:     'bg-red-700 text-white border-red-800',
+        WSD:     'bg-cyan-700 text-white border-cyan-800',
+        EPD:     'bg-emerald-700 text-white border-emerald-800',
+        LD:      'bg-orange-600 text-white border-orange-700',
+        DMC:     'bg-purple-700 text-white border-purple-800',
+        MEP:     'bg-indigo-700 text-white border-indigo-800',
+        Builder: 'bg-teal-700 text-white border-teal-800',
+        DEFAULT: 'bg-slate-800 text-white border-slate-900'
+      };
+
+      const state = {
+        query: '',
+        dept: 'ALL',
+        trade: 'ALL',
+        scope: 'ALL',
+        allExpanded: true,
+        collapsedIds: new Set()
+      };
+
+      // 優先讀取 window.KB_DATA（同時相容 window.kbData / kbData）
+      function loadRawData() {
+        const candidates = [
+          () => window.KB_DATA,
+          () => window.kbData,
+          () => (typeof kbData !== 'undefined' ? kbData : undefined),
+          () => window.KNOWLEDGE_DATA,
+          () => window.DATA
+        ];
+        for (const getter of candidates) {
+          try {
+            const val = getter();
+            if (Array.isArray(val) && val.length > 0) return val;
+          } catch (_) {}
+        }
+        return [];
+      }
+
+      // 由 category / department 字串提取標準分類代碼
+      function extractDeptKey(rawCategory, deptText) {
+        const direct = String(rawCategory || '').trim();
+        if (['PM', 'BD', 'EMSD', 'FSD', 'WSD', 'EPD', 'LD', 'DMC', 'MEP', 'Builder'].includes(direct)) {
+          return direct;
+        }
+        const upper = String(deptText || direct || '').toUpperCase();
+        if (upper.includes('PM')) return 'PM';
+        if (upper.includes('BD') || upper.includes('屋宇')) return 'BD';
+        if (upper.includes('EMSD') || upper.includes('機電署')) return 'EMSD';
+        if (upper.includes('FSD') || upper.includes('消防')) return 'FSD';
+        if (upper.includes('WSD') || upper.includes('水務')) return 'WSD';
+        if (upper.includes('EPD') || upper.includes('環保')) return 'EPD';
+        if (upper.includes('LD') || upper.includes('勞工')) return 'LD';
+        if (upper.includes('DMC') || upper.includes('公約') || upper.includes('管理處')) return 'DMC';
+        if (upper.includes('MEP')) return 'MEP';
+        if (upper.includes('BUILDER')) return 'Builder';
+        return 'DEFAULT';
+      }
+
+      function normalizeItem(raw, idx) {
+        const toList = (val) => {
+          if (!val) return [];
+          if (Array.isArray(val)) return val.map(String).map((s) => s.trim()).filter(Boolean);
+          return String(val).split('\n').map((s) => s.trim()).filter(Boolean);
+        };
+
+        const department = String(raw.department || raw.category || '未分類').trim();
+        const deptKey = extractDeptKey(raw.category, department);
+        const trade = String(raw.trade || '通用').trim();
+        const rawScope = raw.scope ?? '通用';
+        const scopes = Array.isArray(rawScope)
+          ? rawScope.map(String).map((s) => s.trim()).filter(Boolean)
+          : String(rawScope).split(/[/,、|]/).map((s) => s.trim()).filter(Boolean);
+
+        const title = String(raw.title || [raw.titleZh, raw.titleEn].filter(Boolean).join(' ') || '未命名條目').trim();
+        const codeRef = String(raw.code_ref || raw.regCode || raw.code || '').trim();
+        const keyRules = toList(raw.key_rules ?? raw.standards ?? raw.content);
+        const qcWarnings = toList(raw.qc_warning ?? raw.pitfall ?? raw.warnings);
+        const url = String(raw.url || '').trim();
+        const tags = toList(raw.tags ?? raw.keywords);
+
+        const searchBlob = [
+          raw.id || '',
+          department,
+          deptKey,
+          trade,
+          scopes.join(' '),
+          title,
+          codeRef,
+          keyRules.join(' '),
+          qcWarnings.join(' '),
+          tags.join(' ')
+        ].join(' ').toLowerCase();
+
+        return {
+          id: String(raw.id ?? `REG-${idx + 1}`),
+          department,
+          deptKey,
+          trade,
+          scopes: scopes.length ? scopes : ['通用'],
+          title,
+          codeRef,
+          keyRules,
+          qcWarnings,
+          url,
+          tags,
+          searchBlob
+        };
+      }
+
+      const ALL_ITEMS = loadRawData().map(normalizeItem);
+
+      // DOM 參考
+      const searchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      const deptFilterEl = document.getElementById('deptFilter');
+      const tradeFilterEl = document.getElementById('tradeFilter');
+      const scopeFilterEl = document.getElementById('scopeFilter');
+      const resultSummaryEl = document.getElementById('resultSummary');
+      const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+      const toggleAllBtn = document.getElementById('toggleAllBtn');
+      const cardContainer = document.getElementById('cardContainer');
+      const scrollTopBtn = document.getElementById('scrollTopBtn');
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function highlightText(text, terms) {
+        const html = escapeHtml(text);
+        if (!terms.length) return html;
+        const escaped = terms.filter(Boolean).map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+        if (!escaped.length) return html;
+        return html.replace(new RegExp(`(${escaped.join('|')})`, 'gi'), '<mark class="hl">$1</mark>');
+      }
+
+      function matchesScope(item, targetScope) {
+        if (targetScope === 'ALL') return true;
+        const joined = item.scopes.join(' ').toLowerCase();
+        if (joined.includes('通用') || joined.includes('all') || joined.includes('both') || joined.includes('全部')) {
+          return true;
+        }
+        if (targetScope === 'Office') {
+          return joined.includes('office') || joined.includes('商業') || joined.includes('寫字樓') || joined.includes('辦公室');
+        }
+        if (targetScope === 'Residential') {
+          return joined.includes('residential') || joined.includes('住宅') || joined.includes('家居') || joined.includes('屋苑');
+        }
+        return joined.includes(targetScope.toLowerCase());
+      }
+
+      function matchesQuery(item, terms) {
+        if (!terms.length) return true;
+        return terms.every((t) => item.searchBlob.includes(t));
+      }
+
+      function matchesDept(item, targetDept) {
+        if (targetDept === 'ALL') return true;
+        if (item.deptKey === targetDept) return true;
+        if (targetDept === 'CRAFT') {
+          return item.id.startsWith('CRAFT-') || item.deptKey === 'Builder' || item.deptKey === 'MEP';
+        }
+        if (targetDept === 'MEP') {
+          return ['電力', '冷氣通風', '消防', '給排水'].includes(item.trade);
+        }
+        if (targetDept === 'Builder') {
+          return ['結構與間隔', '泥水防水', '木工間隔', '油漆天花'].includes(item.trade);
+        }
+        return false;
+      }
+
+      function getFilteredItems() {
+        const terms = state.query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        return ALL_ITEMS.filter((item) => {
+          if (!matchesDept(item, state.dept)) return false;
+          if (state.trade !== 'ALL' && item.trade !== state.trade) return false;
+          if (!matchesScope(item, state.scope)) return false;
+          return matchesQuery(item, terms);
+        });
+      }
+
+      function renderDeptButtons() {
+        const terms = state.query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        const counts = {};
+        DEPARTMENTS.forEach((d) => { counts[d.key] = 0; });
+
+        ALL_ITEMS.forEach((item) => {
+          if (state.trade !== 'ALL' && item.trade !== state.trade) return;
+          if (!matchesScope(item, state.scope)) return;
+          if (!matchesQuery(item, terms)) return;
+          DEPARTMENTS.forEach((d) => {
+            if (matchesDept(item, d.key)) counts[d.key]++;
+          });
+        });
+
+        deptFilterEl.innerHTML = DEPARTMENTS.map((d) => {
+          const active = state.dept === d.key;
+          const count = counts[d.key] || 0;
+          const btnClass = active
+            ? 'bg-yellow-400 text-slate-950 border-yellow-300'
+            : 'bg-slate-900 text-slate-200 border-slate-700 hover:border-slate-500';
+          const badgeClass = active
+            ? 'bg-slate-950/20 text-slate-950'
+            : 'bg-slate-800 text-slate-400';
+
+          return `
+            <button
+              type="button"
+              data-dept="${d.key}"
+              class="dept-btn shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-xs font-extrabold transition active:scale-95 ${btnClass}"
+            >
+              <span>${d.label}</span>
+              <span class="px-1.5 rounded-full text-[10px] font-bold ${badgeClass}">${count}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderTradeButtons() {
+        const terms = state.query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        const counts = {};
+        TRADES.forEach((t) => { counts[t.key] = 0; });
+
+        ALL_ITEMS.forEach((item) => {
+          if (!matchesDept(item, state.dept)) return;
+          if (!matchesScope(item, state.scope)) return;
+          if (!matchesQuery(item, terms)) return;
+          counts.ALL++;
+          if (counts[item.trade] !== undefined) counts[item.trade]++;
+        });
+
+        tradeFilterEl.innerHTML = TRADES.map((t) => {
+          const active = state.trade === t.key;
+          const count = counts[t.key] || 0;
+          const btnClass = active
+            ? 'bg-white text-slate-950 border-white'
+            : 'bg-slate-900 text-slate-300 border-slate-800 hover:border-slate-600';
+          const badgeClass = active
+            ? 'bg-slate-900/15 text-slate-950'
+            : 'bg-slate-800 text-slate-400';
+
+          return `
+            <button
+              type="button"
+              data-trade="${t.key}"
+              class="trade-btn shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs font-bold transition active:scale-95 ${btnClass}"
+            >
+              <span>${t.label}</span>
+              <span class="px-1 rounded text-[10px] font-bold ${badgeClass}">${count}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderCard(item, terms) {
+        const deptStyle = DEPT_STYLES[item.deptKey] || DEPT_STYLES.DEFAULT;
+        const isCollapsed = state.collapsedIds.has(item.id);
+        const isHighRisk = item.deptKey === 'FSD' || item.deptKey === 'LD' || item.trade === '消防' || item.trade === '職安健' || item.id === 'REG-BD-001';
+
+        const scopeBadges = item.scopes.map((sc) => {
+          const lower = sc.toLowerCase();
+          const label = lower === 'residential' ? '住宅' : sc;
+          const style = lower.includes('office')
+            ? 'bg-slate-800 text-white'
+            : lower.includes('residential') || lower.includes('住宅')
+              ? 'bg-teal-100 text-teal-950 border border-teal-400'
+              : 'bg-slate-200 text-slate-900 border border-slate-300';
+          return `<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-extrabold ${style}">${escapeHtml(label)}</span>`;
+        }).join('');
+
+        const rulesHtml = item.keyRules.length
+          ? `
+            <div class="space-y-1.5">
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+                核心法定要求與技術標準
+              </div>
+              <ul class="space-y-2">
+                ${item.keyRules.map((line) => `
+                  <li class="flex items-start gap-2 text-[14.5px] leading-relaxed font-semibold text-slate-900">
+                    <span class="mt-2 w-2 h-2 rounded-full bg-slate-900 shrink-0"></span>
+                    <span>${highlightText(line, terms)}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+          `
+          : '';
+
+        const warningStyle = isHighRisk
+          ? 'bg-red-50 border-red-600 text-red-950'
+          : 'bg-amber-50 border-amber-500 text-amber-950';
+        const warningTitleStyle = isHighRisk ? 'text-red-800' : 'text-amber-900';
+
+        const warningHtml = item.qcWarnings.length
+          ? `
+            <div class="rounded-xl border-l-4 border-y border-r p-3 ${warningStyle}">
+              <div class="flex items-center gap-1.5 text-xs font-black tracking-wide mb-1 ${warningTitleStyle}">
+                <span>⚠️</span>
+                <span>驗收避坑與違法後果提醒</span>
+              </div>
+              <div class="space-y-1 text-[14px] leading-relaxed font-bold">
+                ${item.qcWarnings.map((w) => `<p>${highlightText(w, terms)}</p>`).join('')}
+              </div>
+            </div>
+          `
+          : '';
+
+        const tagsHtml = item.tags.length
+          ? `
+            <div class="flex flex-wrap gap-1.5 pt-0.5">
+              ${item.tags.map((tag) => `
+                <button
+                  type="button"
+                  data-kw="${escapeHtml(tag)}"
+                  class="kw-chip px-2 py-0.5 rounded-md bg-slate-100 border border-slate-300 text-[11px] font-bold text-slate-700 hover:bg-yellow-200 hover:text-slate-950 transition"
+                >#${highlightText(tag, terms)}</button>
+              `).join('')}
+            </div>
+          `
+          : '';
+
+        const officialLinkHtml = item.url
+          ? `
+            <div class="pt-1">
+              <a
+                href="${escapeHtml(item.url)}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-yellow-300 font-extrabold text-sm shadow-sm active:scale-[0.99] transition"
+              >
+                <span>🔗 查看官方指引 / 法例</span>
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H18m0 0v4.5M18 6l-7.5 7.5M10.5 6H6a1.5 1.5 0 00-1.5 1.5v10.5A1.5 1.5 0 006 19.5h10.5a1.5 1.5 0 001.5-1.5v-4.5" />
+                </svg>
+              </a>
+            </div>
+          `
+          : '';
+
+        return `
+          <article class="bg-white rounded-2xl border-2 border-slate-300 shadow-sm overflow-hidden">
+            <!-- 卡片頂部（單手點擊可展開/收合） -->
+            <div
+              data-toggle-id="${escapeHtml(item.id)}"
+              class="card-header cursor-pointer select-none p-3.5 sm:p-4 active:bg-slate-50"
+              role="button"
+              tabindex="0"
+              aria-expanded="${!isCollapsed}"
+            >
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-md border text-xs font-black tracking-wide ${deptStyle}">
+                    ${escapeHtml(item.department)}
+                  </span>
+                  <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 border border-slate-300 text-slate-900 text-[11px] font-extrabold">
+                    ${escapeHtml(item.trade)}
+                  </span>
+                  ${scopeBadges}
+                  <span class="text-[11px] font-mono font-bold text-slate-400">
+                    ${highlightText(item.id, terms)}
+                  </span>
+                </div>
+                <span class="text-slate-500 p-1 -mr-1 transition-transform shrink-0 ${isCollapsed ? '' : 'rotate-180'}" aria-hidden="true">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </span>
+              </div>
+
+              <!-- 中英文標題 -->
+              <h2 class="text-[17px] font-black text-slate-950 leading-snug">
+                ${highlightText(item.title, terms)}
+              </h2>
+
+              <!-- 法例章節與表格編號徽章 -->
+              ${item.codeRef ? `
+                <div class="mt-2.5">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900 text-yellow-300 font-mono text-xs font-bold leading-snug">
+                    <span>📜</span>
+                    <span>${highlightText(item.codeRef, terms)}</span>
+                  </span>
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- 卡片詳細內容 -->
+            <div class="${isCollapsed ? 'hidden' : 'block'} px-3.5 sm:px-4 pb-4 pt-3 border-t border-slate-200 space-y-3 bg-white">
+              ${rulesHtml}
+              ${warningHtml}
+              ${tagsHtml}
+              ${officialLinkHtml}
+            </div>
+          </article>
+        `;
+      }
+
+      function render() {
+        renderDeptButtons();
+        renderTradeButtons();
+
+        const filtered = getFilteredItems();
+        const terms = state.query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        const hasFilter = Boolean(state.query.trim() || state.dept !== 'ALL' || state.trade !== 'ALL' || state.scope !== 'ALL');
+
+        clearSearchBtn.classList.toggle('hidden', state.query.length === 0);
+        resetFiltersBtn.classList.toggle('hidden', !hasFilter);
+        toggleAllBtn.textContent = state.allExpanded ? '全部收合' : '全部展開';
+
+        if (ALL_ITEMS.length === 0) {
+          resultSummaryEl.textContent = '資料庫目前為空 (data.js 尚未載入資料)';
+          toggleAllBtn.classList.add('hidden');
+          cardContainer.innerHTML = `
+            <div class="bg-white rounded-2xl border-2 border-dashed border-slate-400 p-6 text-center space-y-2">
+              <div class="text-3xl">📂</div>
+              <h2 class="text-base font-black text-slate-900">尚未載入法規資料</h2>
+              <p class="text-sm text-slate-600">請確認同目錄下的 <code class="font-mono font-bold">data.js</code> 已正確定義 <code class="font-mono font-bold">kbData</code>。</p>
+            </div>
+          `;
+          return;
+        }
+
+        toggleAllBtn.classList.remove('hidden');
+        resultSummaryEl.textContent = `顯示 ${filtered.length} / ${ALL_ITEMS.length} 筆法定指引`;
+
+        if (filtered.length === 0) {
+          cardContainer.innerHTML = `
+            <div class="bg-white rounded-2xl border-2 border-slate-300 p-6 text-center space-y-3">
+              <div class="text-3xl">🔍</div>
+              <h2 class="text-base font-black text-slate-900">找不到符合條件的法規條目</h2>
+              <p class="text-sm text-slate-600">請嘗試切換部門、工程範疇或清除關鍵字。</p>
+              <button
+                type="button"
+                id="emptyResetBtn"
+                class="px-4 py-2 rounded-xl bg-slate-950 text-yellow-400 text-sm font-extrabold active:scale-95 transition"
+              >
+                顯示全部條目
+              </button>
+            </div>
+          `;
+          const emptyResetBtn = document.getElementById('emptyResetBtn');
+          if (emptyResetBtn) emptyResetBtn.addEventListener('click', resetAllFilters);
+          return;
+        }
+
+        cardContainer.innerHTML = filtered.map((item) => renderCard(item, terms)).join('');
+      }
+
+      function updateScopeButtonsUI() {
+        scopeFilterEl.querySelectorAll('.scope-btn').forEach((btn) => {
+          const active = btn.dataset.scope === state.scope;
+          btn.className = active
+            ? 'scope-btn px-2.5 py-1.5 text-xs font-bold rounded-md transition-colors bg-yellow-400 text-slate-950'
+            : 'scope-btn px-2.5 py-1.5 text-xs font-bold rounded-md transition-colors text-slate-300 hover:text-white';
+        });
+      }
+
+      function resetAllFilters() {
+        state.query = '';
+        state.dept = 'ALL';
+        state.trade = 'ALL';
+        state.scope = 'ALL';
+        searchInput.value = '';
+        updateScopeButtonsUI();
+        render();
+      }
+
+      // 事件綁定
+      searchInput.addEventListener('input', (e) => {
+        state.query = e.target.value;
+        render();
+      });
+
+      clearSearchBtn.addEventListener('click', () => {
+        state.query = '';
+        searchInput.value = '';
+        searchInput.focus();
+        render();
+      });
+
+      deptFilterEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.dept-btn');
+        if (!btn) return;
+        state.dept = btn.dataset.dept;
+        render();
+      });
+
+      tradeFilterEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.trade-btn');
+        if (!btn) return;
+        state.trade = btn.dataset.trade;
+        render();
+      });
+
+      scopeFilterEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('.scope-btn');
+        if (!btn) return;
+        state.scope = btn.dataset.scope;
+        updateScopeButtonsUI();
+        render();
+      });
+
+      resetFiltersBtn.addEventListener('click', resetAllFilters);
+
+      toggleAllBtn.addEventListener('click', () => {
+        state.allExpanded = !state.allExpanded;
+        if (state.allExpanded) {
+          state.collapsedIds.clear();
+        } else {
+          ALL_ITEMS.forEach((item) => state.collapsedIds.add(item.id));
+        }
+        render();
+      });
+
+      cardContainer.addEventListener('click', (e) => {
+        const kwBtn = e.target.closest('.kw-chip');
+        if (kwBtn) {
+          state.query = kwBtn.dataset.kw || '';
+          searchInput.value = state.query;
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+
+        const header = e.target.closest('.card-header');
+        if (!header) return;
+        const id = header.dataset.toggleId;
+        if (state.collapsedIds.has(id)) {
+          state.collapsedIds.delete(id);
+        } else {
+          state.collapsedIds.add(id);
+        }
+        render();
+      });
+
+      cardContainer.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        const header = e.target.closest('.card-header');
+        if (!header) return;
+        e.preventDefault();
+        header.click();
+      });
+
+      window.addEventListener('scroll', () => {
+        scrollTopBtn.classList.toggle('hidden', window.scrollY < 320);
+      }, { passive: true });
+
+      scrollTopBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
