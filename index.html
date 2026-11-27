@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
-  <title>HK 裝修法規與 MEP 速查</title>
+  <title>HK 裝修法規與 MEP 技術手冊</title>
 
-  <!-- PWA / 手機加入主畫面友善設定 -->
-  <meta name="description" content="香港商業辦公室及住宅裝修工程（Fit-out & MEP）政府法規、作業守則與大廈公約現場速查知識庫" />
-  <meta name="theme-color" content="#0f172a" />
+  <!-- PWA / 手機加入主畫面設定 -->
+  <meta name="description" content="香港商業辦公室及住宅室內裝修工程（Fit-out & MEP）法定指引、施工工藝與 PM 實務技術手冊" />
+  <meta name="theme-color" content="#F8FAFC" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="HK 裝修速查" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="HK 裝修手冊" />
   <meta name="format-detection" content="telephone=no" />
 
-  <!-- 內嵌高對比 SVG 圖示 -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='28' fill='%23facc15'%3EHK%3C/text%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='36' fill='%230f172a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='72' fill='%23facc15'%3EHK%3C/text%3E%3C/svg%3E" />
+  <!-- 極簡工程圖框 SVG 圖示 -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%230F172A'/%3E%3Crect x='6' y='6' width='52' height='52' rx='4' fill='none' stroke='%232563EB' stroke-width='2.5'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='ui-monospace,monospace' font-weight='700' font-size='22' fill='%23F8FAFC'%3EHK%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='24' fill='%230F172A'/%3E%3Crect x='16' y='16' width='148' height='148' rx='12' fill='none' stroke='%232563EB' stroke-width='6'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='ui-monospace,monospace' font-weight='700' font-size='62' fill='%23F8FAFC'%3EHK%3C/text%3E%3C/svg%3E" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -26,12 +26,22 @@
         extend: {
           fontFamily: {
             sans: [
+              'Inter',
               '-apple-system',
               'BlinkMacSystemFont',
               '"PingFang HK"',
               '"Noto Sans TC"',
               '"Microsoft JhengHei"',
               'sans-serif'
+            ],
+            mono: [
+              'ui-monospace',
+              'SFMono-Regular',
+              'Menlo',
+              'Monaco',
+              'Consolas',
+              '"Liberation Mono"',
+              'monospace'
             ]
           }
         }
@@ -40,6 +50,7 @@
   </script>
 
   <style>
+    /* 隱藏橫向捲軸（手機版） */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -48,209 +59,367 @@
       scrollbar-width: none;
     }
 
+    /* 電腦版側邊欄極細捲軸 */
+    .thin-scrollbar::-webkit-scrollbar {
+      width: 5px;
+    }
+    .thin-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .thin-scrollbar::-webkit-scrollbar-thumb {
+      background-color: #CBD5E1;
+      border-radius: 3px;
+    }
+
+    /* 手機版橫向標籤列左右漸層遮罩提示 */
+    .fade-scroll-wrap {
+      position: relative;
+    }
+    .fade-scroll-wrap::before,
+    .fade-scroll-wrap::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 24px;
+      pointer-events: none;
+      z-index: 10;
+      transition: opacity 0.15s ease;
+    }
+    .fade-scroll-wrap::before {
+      left: 0;
+      background: linear-gradient(to right, #FFFFFF 15%, rgba(255, 255, 255, 0));
+      opacity: 0;
+    }
+    .fade-scroll-wrap::after {
+      right: 0;
+      background: linear-gradient(to left, #FFFFFF 15%, rgba(255, 255, 255, 0));
+      opacity: 1;
+    }
+    .fade-scroll-wrap.can-scroll-left::before {
+      opacity: 1;
+    }
+    .fade-scroll-wrap.at-scroll-end::after {
+      opacity: 0;
+    }
+
+    /* 搜尋命中的淡黃色高亮 */
+    mark.hl {
+      background-color: #FEF08A;
+      color: #0F172A;
+      padding: 0 2px;
+      border-radius: 2px;
+      font-weight: 600;
+    }
+
+    /* 安全區域與 iOS 輸入防縮放 */
     .safe-top {
       padding-top: max(0.75rem, env(safe-area-inset-top));
     }
     .safe-bottom {
-      padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+      padding-bottom: max(2rem, env(safe-area-inset-bottom));
     }
-
-    mark.hl {
-      background-color: #fde047;
-      color: #0f172a;
-      padding: 0 2px;
-      border-radius: 3px;
-      font-weight: 800;
-    }
-
     input[type="search"] {
-      font-size: 16px;
+      font-size: 15px;
+    }
+    @media (max-width: 767px) {
+      input[type="search"] {
+        font-size: 16px;
+      }
     }
   </style>
 </head>
 
-<body class="bg-slate-200 text-slate-900 antialiased selection:bg-yellow-300 selection:text-slate-950 min-h-screen flex flex-col">
+<body class="bg-[#F8FAFC] text-[#0F172A] antialiased selection:bg-blue-100 selection:text-blue-900 min-h-screen">
 
-  <!-- 頂部固定深色搜尋與篩選列 (Sticky Header) -->
-  <header class="sticky top-0 z-40 bg-slate-950 text-white shadow-lg border-b border-slate-800 safe-top">
-    <div class="max-w-2xl mx-auto px-3 pb-2.5 space-y-2">
+  <!-- ============================================================
+       電腦版左側固定導航欄 (Fixed Left Sidebar, md: 以上顯示)
+       ============================================================ -->
+  <aside
+    class="hidden md:flex md:flex-col md:fixed md:inset-y-0 md:left-0 md:w-[260px] bg-white border-r border-slate-200 z-30"
+    aria-label="規格手冊導航"
+  >
+    <!-- 圖框風格標題區 (Title Block) -->
+    <div class="px-5 py-4 border-b border-slate-200">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded bg-[#0F172A] text-white font-mono text-xs font-bold flex items-center justify-center border border-slate-700 shrink-0">
+          HK
+        </div>
+        <div class="min-w-0">
+          <div class="text-sm font-bold tracking-tight text-[#0F172A] truncate">
+            HK 裝修法規與 MEP
+          </div>
+          <div class="text-[11px] font-mono text-slate-500 uppercase tracking-wider truncate">
+            FIT-OUT SPEC MANUAL
+          </div>
+        </div>
+      </div>
 
-      <!-- 標題列與適用物業切換 -->
-      <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2 min-w-0">
-          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-yellow-400 text-slate-950 font-black text-sm shrink-0">
-            HK
+      <!-- 適用物業切換 (Sidebar) -->
+      <div class="mt-3.5">
+        <div class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+          適用物業 SCOPE
+        </div>
+        <div id="desktopScopeFilter" class="grid grid-cols-3 bg-slate-100 p-0.5 rounded border border-slate-200" role="group" aria-label="適用物業篩選">
+          <button type="button" data-scope="ALL" class="scope-btn py-1 text-xs font-medium rounded-sm transition">全部</button>
+          <button type="button" data-scope="Office" class="scope-btn py-1 text-xs font-medium rounded-sm transition">Office</button>
+          <button type="button" data-scope="Residential" class="scope-btn py-1 text-xs font-medium rounded-sm transition">住宅</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 垂直捲動分類列表 -->
+    <div class="flex-1 overflow-y-auto thin-scrollbar px-3 py-4 space-y-5">
+      <!-- 一級分類：主管部門與主類 -->
+      <div>
+        <div class="px-2 mb-1.5 flex items-center justify-between">
+          <span class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-400">
+            一級分類 · 部門 / 主類
           </span>
-          <div class="min-w-0">
-            <h1 class="text-base font-extrabold tracking-tight truncate leading-tight">
-              HK 裝修法規與 MEP 速查
-            </h1>
-            <p class="text-[11px] text-slate-400 truncate leading-tight">
-              地盤現場快速檢索 · Fit-out &amp; MEP
-            </p>
+        </div>
+        <nav id="desktopDeptList" class="space-y-0.5" aria-label="部門與主類篩選">
+          <!-- JS 動態渲染 -->
+        </nav>
+      </div>
+
+      <!-- 二級分類：工種範疇（僅顯示數量 > 0 的有效工種） -->
+      <div class="pt-3 border-t border-slate-200">
+        <div class="px-2 mb-1.5 flex items-center justify-between">
+          <span class="text-[10px] font-mono font-semibold uppercase tracking-wider text-slate-400">
+            二級分類 · 工種範疇
+          </span>
+          <span id="desktopTradeHint" class="text-[10px] font-mono text-slate-400"></span>
+        </div>
+        <nav id="desktopTradeList" class="space-y-0.5" aria-label="工種範疇篩選">
+          <!-- JS 動態渲染 -->
+        </nav>
+      </div>
+    </div>
+
+    <!-- 側邊欄底部版本資訊 -->
+    <div class="px-5 py-3 border-t border-slate-200 bg-slate-50/70 text-[11px] font-mono text-slate-500 flex items-center justify-between">
+      <span>HKSAR SPEC KB</span>
+      <span id="sidebarTotalCount">0 ITEMS</span>
+    </div>
+  </aside>
+
+  <!-- ============================================================
+       主內容容器 (電腦版留出左側 260px 寬度)
+       ============================================================ -->
+  <div class="md:pl-[260px] min-h-screen flex flex-col">
+
+    <!-- 頂部固定工具列 (Sticky Top Bar) -->
+    <header class="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-slate-200 safe-top">
+      <div class="max-w-5xl mx-auto px-3.5 md:px-7 py-3 space-y-2.5">
+
+        <!-- 手機版品牌標題列 + 物業篩選 (僅 < md 顯示) -->
+        <div class="flex md:hidden items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-7 h-7 rounded bg-[#0F172A] text-white font-mono text-[11px] font-bold flex items-center justify-center shrink-0">
+              HK
+            </span>
+            <div class="min-w-0">
+              <h1 class="text-sm font-bold text-[#0F172A] truncate leading-tight">
+                HK 裝修法規與 MEP 技術手冊
+              </h1>
+              <p class="text-[10px] font-mono text-slate-500 truncate">
+                ARCHITECTURAL &amp; MEP SPEC
+              </p>
+            </div>
+          </div>
+
+          <div id="mobileScopeFilter" class="flex items-center bg-slate-100 p-0.5 rounded border border-slate-200 shrink-0" role="group" aria-label="手機適用物業篩選">
+            <button type="button" data-scope="ALL" class="scope-btn px-2 py-1 text-[11px] font-medium rounded-sm transition">全部</button>
+            <button type="button" data-scope="Office" class="scope-btn px-2 py-1 text-[11px] font-medium rounded-sm transition">Office</button>
+            <button type="button" data-scope="Residential" class="scope-btn px-2 py-1 text-[11px] font-medium rounded-sm transition">住宅</button>
           </div>
         </div>
 
-        <!-- 適用物業篩選 (全部 / Office / 住宅) -->
-        <div id="scopeFilter" class="flex items-center bg-slate-900 p-0.5 rounded-lg border border-slate-700 shrink-0" role="group" aria-label="適用物業篩選">
-          <button type="button" data-scope="ALL" class="scope-btn px-2.5 py-1.5 text-xs font-bold rounded-md transition-colors bg-yellow-400 text-slate-950">
-            全部
+        <!-- 搜尋欄 + 重置全部篩選 + 閱讀模式切換 -->
+        <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
+          <!-- 即時多關鍵字搜尋框 -->
+          <div class="relative flex-1 min-w-[200px]">
+            <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+              </svg>
+            </span>
+            <input
+              id="searchInput"
+              type="search"
+              inputmode="search"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="搜尋多關鍵字（空格分隔，如：BD 拆牆、FSD 花灑、WR1 400A）..."
+              class="w-full h-9 pl-9 pr-8 rounded-md bg-slate-50 border border-slate-200 text-[#0F172A] placeholder-slate-400 focus:outline-none focus:bg-white focus:border-[#2563EB] focus:ring-2 focus:ring-blue-600/15 transition"
+            />
+            <button
+              id="clearSearchBtn"
+              type="button"
+              aria-label="清除搜尋字眼"
+              class="hidden absolute inset-y-0 right-0 flex items-center pr-2.5 text-slate-400 hover:text-slate-700"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- 顯眼的「重置全部篩選 (Reset)」按鈕（有篩選或搜尋時自動出現） -->
+          <button
+            id="resetFiltersBtn"
+            type="button"
+            class="hidden shrink-0 h-9 inline-flex items-center gap-1.5 px-3 rounded-md border border-blue-200 bg-blue-50 text-[#2563EB] hover:bg-blue-100 text-xs font-semibold transition"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>重置全部篩選</span>
           </button>
-          <button type="button" data-scope="Office" class="scope-btn px-2.5 py-1.5 text-xs font-bold rounded-md transition-colors text-slate-300 hover:text-white">
-            Office
-          </button>
-          <button type="button" data-scope="Residential" class="scope-btn px-2.5 py-1.5 text-xs font-bold rounded-md transition-colors text-slate-300 hover:text-white">
-            住宅
-          </button>
+
+          <!-- 閱讀模式切換：緊湊清單模式 vs 完整展開模式 -->
+          <div class="shrink-0 inline-flex items-center bg-slate-100 p-0.5 rounded-md border border-slate-200 h-9" role="group" aria-label="閱讀模式切換">
+            <button
+              id="viewCompactBtn"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-2.5 h-full rounded text-xs font-medium transition"
+              title="緊湊清單模式：快速掃描條文目錄，點擊單條展開"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+              <span>緊湊清單</span>
+            </button>
+            <button
+              id="viewExpandedBtn"
+              type="button"
+              class="inline-flex items-center gap-1.5 px-2.5 h-full rounded text-xs font-medium transition"
+              title="完整展開模式：直接顯示所有法定標準與避坑提醒"
+            >
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h10M4 18h10" />
+              </svg>
+              <span>完整展開</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 手機版：可左右滑動標籤列（附左右漸層遮罩 + 支援滑鼠/手指拖曳） -->
+        <div class="md:hidden space-y-1.5">
+          <div class="fade-scroll-wrap" id="mobileDeptWrap">
+            <nav
+              id="mobileDeptList"
+              class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 cursor-grab active:cursor-grabbing select-none"
+              aria-label="手機一級分類篩選"
+            ></nav>
+          </div>
+          <div class="fade-scroll-wrap" id="mobileTradeWrap">
+            <nav
+              id="mobileTradeList"
+              class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 cursor-grab active:cursor-grabbing select-none"
+              aria-label="手機二級工種篩選"
+            ></nav>
+          </div>
         </div>
       </div>
+    </header>
 
-      <!-- 即時關鍵字搜尋框 -->
-      <div class="relative">
-        <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
-          </svg>
-        </span>
-        <input
-          id="searchInput"
-          type="search"
-          inputmode="search"
-          autocomplete="off"
-          spellcheck="false"
-          placeholder="搜尋法例 (Cap.123 / WR1 / EE4)、尺寸、關鍵字..."
-          class="w-full h-11 pl-10 pr-10 rounded-xl bg-slate-900 border-2 border-slate-700 text-white placeholder-slate-400 font-medium focus:outline-none focus:border-yellow-400 transition-colors"
-        />
-        <button
-          id="clearSearchBtn"
-          type="button"
-          aria-label="清除搜尋"
-          class="hidden absolute inset-y-0 right-0 flex items-center pr-3 text-slate-300 hover:text-white active:scale-95"
-        >
-          <span class="w-6 h-6 rounded-full bg-slate-700 flex items-center justify-center text-xs font-bold">✕</span>
-        </button>
+    <!-- 結果摘要列與目前篩選麵包屑 -->
+    <div class="max-w-5xl w-full mx-auto px-3.5 md:px-7 pt-4 pb-2 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+      <div class="flex flex-wrap items-center gap-2 min-w-0">
+        <span id="resultSummary" class="font-mono font-semibold text-slate-700">載入中...</span>
+        <span id="activeBreadcrumb" class="hidden sm:inline-flex items-center gap-1 text-slate-500"></span>
       </div>
-
-      <!-- 主管部門篩選列 (BD / EMSD / FSD / WSD / EPD / DMC) -->
-      <div class="flex items-center gap-1.5">
-        <span class="text-[11px] font-bold text-slate-400 shrink-0">部門</span>
-        <nav id="deptFilter" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 flex-1" aria-label="主管部門篩選">
-          <!-- JS 動態渲染 -->
-        </nav>
-      </div>
-
-      <!-- 工程範疇篩選列 (結構與間隔 / 電力 / 冷氣通風 / 消防 / 給排水 / 環保噪音 / 大廈管理) -->
-      <div class="flex items-center gap-1.5">
-        <span class="text-[11px] font-bold text-slate-400 shrink-0">範疇</span>
-        <nav id="tradeFilter" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 flex-1" aria-label="工程範疇篩選">
-          <!-- JS 動態渲染 -->
-        </nav>
+      <div class="text-[11px] font-mono text-slate-400 hidden sm:block">
+        點擊條目可單獨展開 / 收合
       </div>
     </div>
-  </header>
 
-  <!-- 狀態列：結果數量、重設與全部展開/收合 -->
-  <div class="max-w-2xl w-full mx-auto px-3 pt-3 pb-1 flex items-center justify-between gap-2 text-xs font-bold text-slate-700">
-    <div id="resultSummary" class="truncate">載入資料中...</div>
-    <div class="flex items-center gap-2 shrink-0">
-      <button
-        id="resetFiltersBtn"
-        type="button"
-        class="hidden px-2.5 py-1 rounded-md bg-slate-300 text-slate-900 hover:bg-slate-400 active:scale-95 transition"
-      >
-        重設篩選
-      </button>
-      <button
-        id="toggleAllBtn"
-        type="button"
-        class="px-2.5 py-1 rounded-md bg-white border border-slate-300 text-slate-800 shadow-sm active:scale-95 transition"
-      >
-        全部收合
-      </button>
-    </div>
+    <!-- 主內容區：工程規格條文卡片列表 -->
+    <main id="cardContainer" class="max-w-5xl w-full mx-auto px-3.5 md:px-7 pb-10 space-y-2.5 flex-1 safe-bottom" aria-live="polite">
+      <!-- JS 動態渲染 -->
+    </main>
   </div>
 
-  <!-- 主內容區：高對比卡片列表 -->
-  <main id="cardContainer" class="max-w-2xl w-full mx-auto px-3 py-2 space-y-3 flex-1 safe-bottom" aria-live="polite">
-    <!-- JS 動態渲染卡片 -->
-  </main>
-
-  <!-- 單手返回頂部浮動按鈕 -->
+  <!-- 返回頂部精簡按鈕 -->
   <button
     id="scrollTopBtn"
     type="button"
     aria-label="返回頂部"
-    class="hidden fixed right-4 bottom-6 z-30 w-12 h-12 rounded-full bg-slate-950 text-yellow-400 border-2 border-yellow-400 shadow-xl flex items-center justify-center active:scale-90 transition"
+    class="hidden fixed right-5 bottom-6 z-30 w-9 h-9 rounded-md bg-white text-slate-700 border border-slate-300 hover:border-[#2563EB] hover:text-[#2563EB] flex items-center justify-center transition"
   >
-    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
       <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
     </svg>
   </button>
 
-  <!-- 載入同目錄知識庫資料檔（附版本參數避免瀏覽器快取舊版） -->
-  <script src="./data.js?v=5"></script>
+  <!-- 載入同目錄知識庫資料檔（不更動 data.js 內容） -->
+  <script src="./data.js?v=6"></script>
 
   <script>
     (function () {
       'use strict';
 
+      // 一級分類定義（部門 / 主類）
       const DEPARTMENTS = [
-        { key: 'ALL', label: '全部' },
-        { key: 'PM', label: 'PM實務' },
-        { key: 'CRAFT', label: '工藝材料' },
-        { key: 'BD', label: 'BD 屋宇署' },
-        { key: 'EMSD', label: 'EMSD 機電署' },
-        { key: 'FSD', label: 'FSD 消防處' },
-        { key: 'WSD', label: 'WSD 水務署' },
-        { key: 'EPD', label: 'EPD 環保署' },
-        { key: 'LD', label: 'LD 勞工處' },
-        { key: 'DMC', label: 'DMC 大廈公約' },
-        { key: 'MEP', label: 'MEP 機電' },
-        { key: 'Builder', label: 'Builder 工藝' }
+        { key: 'ALL',     label: '全部條目',      short: '全部' },
+        { key: 'PM',      label: 'PM 實務 SOP',   short: 'PM實務' },
+        { key: 'CRAFT',   label: '工藝與材料',    short: '工藝材料' },
+        { key: 'BD',      label: '屋宇署 BD',     short: 'BD' },
+        { key: 'EMSD',    label: '機電署 EMSD',   short: 'EMSD' },
+        { key: 'FSD',     label: '消防處 FSD',    short: 'FSD' },
+        { key: 'WSD',     label: '水務署 WSD',    short: 'WSD' },
+        { key: 'EPD',     label: '環保署 EPD',    short: 'EPD' },
+        { key: 'LD',      label: '勞工處 LD',     short: 'LD' },
+        { key: 'DMC',     label: '大廈公約 DMC',  short: 'DMC' },
+        { key: 'MEP',     label: 'MEP 機電總覽',  short: 'MEP' },
+        { key: 'Builder', label: 'Builder 工藝總覽', short: 'Builder' }
       ];
 
+      // 二級分類定義（工種範疇）
       const TRADES = [
-        { key: 'ALL', label: '全部範疇' },
-        { key: 'PM實務', label: 'PM實務' },
+        { key: 'ALL',       label: '全部範疇' },
+        { key: 'PM實務',    label: 'PM實務' },
         { key: '結構與間隔', label: '結構與間隔' },
-        { key: '泥水防水', label: '泥水防水' },
-        { key: '木工間隔', label: '木工間隔' },
-        { key: '油漆天花', label: '油漆天花' },
-        { key: '電力', label: '電力' },
-        { key: '冷氣通風', label: '冷氣通風' },
-        { key: '消防', label: '消防' },
-        { key: '給排水', label: '給排水' },
-        { key: '環保噪音', label: '環保噪音' },
-        { key: '職安健', label: '職安健' },
-        { key: '大廈管理', label: '大廈管理' }
+        { key: '泥水防水',   label: '泥水防水' },
+        { key: '木工間隔',   label: '木工間隔' },
+        { key: '油漆天花',   label: '油漆天花' },
+        { key: '電力',      label: '電力' },
+        { key: '冷氣通風',   label: '冷氣通風' },
+        { key: '消防',      label: '消防' },
+        { key: '給排水',    label: '給排水' },
+        { key: '環保噪音',   label: '環保噪音' },
+        { key: '職安健',    label: '職安健' },
+        { key: '大廈管理',   label: '大廈管理' }
       ];
 
-      // 主管部門 / 分類高對比徽章樣式
-      const DEPT_STYLES = {
-        PM:      'bg-sky-700 text-white border-sky-800',
-        CRAFT:   'bg-teal-700 text-white border-teal-800',
-        BD:      'bg-blue-700 text-white border-blue-800',
-        EMSD:    'bg-amber-500 text-slate-950 border-amber-600',
-        FSD:     'bg-red-700 text-white border-red-800',
-        WSD:     'bg-cyan-700 text-white border-cyan-800',
-        EPD:     'bg-emerald-700 text-white border-emerald-800',
-        LD:      'bg-orange-600 text-white border-orange-700',
-        DMC:     'bg-purple-700 text-white border-purple-800',
-        MEP:     'bg-indigo-700 text-white border-indigo-800',
-        Builder: 'bg-teal-700 text-white border-teal-800',
-        DEFAULT: 'bg-slate-800 text-white border-slate-900'
+      // 克制低飽和工程標籤色系（建築技術手冊質感）
+      const DEPT_BADGE_STYLES = {
+        PM:      'bg-sky-50 text-sky-800 border-sky-200',
+        BD:      'bg-blue-50 text-blue-800 border-blue-200',
+        EMSD:    'bg-amber-50 text-amber-900 border-amber-200',
+        FSD:     'bg-rose-50 text-rose-800 border-rose-200',
+        WSD:     'bg-cyan-50 text-cyan-800 border-cyan-200',
+        EPD:     'bg-emerald-50 text-emerald-800 border-emerald-200',
+        LD:      'bg-orange-50 text-orange-800 border-orange-200',
+        DMC:     'bg-violet-50 text-violet-800 border-violet-200',
+        MEP:     'bg-indigo-50 text-indigo-800 border-indigo-200',
+        Builder: 'bg-teal-50 text-teal-800 border-teal-200',
+        DEFAULT: 'bg-slate-100 text-slate-700 border-slate-200'
       };
 
+      // 狀態管理
       const state = {
         query: '',
         dept: 'ALL',
         trade: 'ALL',
         scope: 'ALL',
-        allExpanded: true,
-        collapsedIds: new Set()
+        viewMode: 'expanded', // 'compact' | 'expanded'
+        toggledIds: new Set(), // 在目前模式下手動反轉展開狀態的條目 ID
+        copiedId: null
       };
 
-      // 優先讀取 window.KB_DATA（同時相容 window.kbData / kbData）
+      // 讀取 data.js
       function loadRawData() {
         const candidates = [
           () => window.KB_DATA,
@@ -268,7 +437,6 @@
         return [];
       }
 
-      // 由 category / department 字串提取標準分類代碼
       function extractDeptKey(rawCategory, deptText) {
         const direct = String(rawCategory || '').trim();
         if (['PM', 'BD', 'EMSD', 'FSD', 'WSD', 'EPD', 'LD', 'DMC', 'MEP', 'Builder'].includes(direct)) {
@@ -324,7 +492,7 @@
         ].join(' ').toLowerCase();
 
         return {
-          id: String(raw.id ?? `REG-${idx + 1}`),
+          id: String(raw.id ?? `SPEC-${idx + 1}`),
           department,
           deptKey,
           trade,
@@ -341,18 +509,30 @@
 
       const ALL_ITEMS = loadRawData().map(normalizeItem);
 
-      // DOM 參考
+      // DOM 元素
       const searchInput = document.getElementById('searchInput');
       const clearSearchBtn = document.getElementById('clearSearchBtn');
-      const deptFilterEl = document.getElementById('deptFilter');
-      const tradeFilterEl = document.getElementById('tradeFilter');
-      const scopeFilterEl = document.getElementById('scopeFilter');
-      const resultSummaryEl = document.getElementById('resultSummary');
       const resetFiltersBtn = document.getElementById('resetFiltersBtn');
-      const toggleAllBtn = document.getElementById('toggleAllBtn');
+      const viewCompactBtn = document.getElementById('viewCompactBtn');
+      const viewExpandedBtn = document.getElementById('viewExpandedBtn');
+      const desktopDeptList = document.getElementById('desktopDeptList');
+      const desktopTradeList = document.getElementById('desktopTradeList');
+      const desktopTradeHint = document.getElementById('desktopTradeHint');
+      const mobileDeptList = document.getElementById('mobileDeptList');
+      const mobileTradeList = document.getElementById('mobileTradeList');
+      const mobileDeptWrap = document.getElementById('mobileDeptWrap');
+      const mobileTradeWrap = document.getElementById('mobileTradeWrap');
+      const desktopScopeFilter = document.getElementById('desktopScopeFilter');
+      const mobileScopeFilter = document.getElementById('mobileScopeFilter');
+      const resultSummaryEl = document.getElementById('resultSummary');
+      const activeBreadcrumbEl = document.getElementById('activeBreadcrumb');
+      const sidebarTotalCount = document.getElementById('sidebarTotalCount');
       const cardContainer = document.getElementById('cardContainer');
       const scrollTopBtn = document.getElementById('scrollTopBtn');
 
+      sidebarTotalCount.textContent = `${ALL_ITEMS.length} ITEMS`;
+
+      // 工具函式
       function escapeHtml(str) {
         return String(str)
           .replace(/&/g, '&amp;')
@@ -362,12 +542,59 @@
           .replace(/'/g, '&#39;');
       }
 
-      function highlightText(text, terms) {
-        const html = escapeHtml(text);
-        if (!terms.length) return html;
-        const escaped = terms.filter(Boolean).map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-        if (!escaped.length) return html;
-        return html.replace(new RegExp(`(${escaped.join('|')})`, 'gi'), '<mark class="hl">$1</mark>');
+      function getSearchTerms() {
+        return state.query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      }
+
+      function applyHighlight(escapedHtml, terms) {
+        if (!terms.length) return escapedHtml;
+        const pattern = terms
+          .filter(Boolean)
+          .map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'))
+          .join('|');
+        if (!pattern) return escapedHtml;
+        // 僅在 HTML 標籤外的文字節點中做高亮，避免破壞 <strong> 等標籤
+        return escapedHtml.replace(/(<[^>]+>)|([^<]+)/g, (match, tag, text) => {
+          if (tag) return tag;
+          return text.replace(new RegExp(`(${pattern})`, 'gi'), '<mark class="hl">$1</mark>');
+        });
+      }
+
+      function highlightPlain(text, terms) {
+        return applyHighlight(escapeHtml(text), terms);
+      }
+
+      // 條文自動加粗關鍵數據、尺寸、法例及【小標】，再疊加搜尋高亮
+      function formatRuleText(text, terms) {
+        let html = escapeHtml(text);
+
+        // 1) 加粗【小標題】
+        html = html.replace(/(【[^】]+】)/g, '<strong class="font-semibold text-[#0F172A]">$1</strong>');
+
+        // 2) 自動加粗關鍵尺寸、數據、比率、金額、時間、表格編號
+        const metricRegex = /((?:≥|≤|&gt;|&lt;)?\s?\d[\d,\.\-–]*\s?(?:mm²|mm|m²|m|cm|kg\/m³|kg|kPa|kN|bar|Bar|Lux|lux|mA|ms|V|A|W\/m²|W|%|小時|日|分鐘|米|層|倍|年)|1:\d+(?:\s?[至\-–]\s?1:\d+)?|HK\$[\d,\.]+\s?(?:萬|千)?|Form\s+[A-Z0-9\/\(\)\-\s]{2,12}|Cap\.\s?\d+[A-Z]*|IPX?\d+|Zone\s+[0-2]|BS(?:\s+EN)?\s?\d[\d\-]*)/g;
+        html = html.replace(/(<[^>]+>)|([^<]+)/g, (match, tag, segment) => {
+          if (tag) return tag;
+          return segment.replace(metricRegex, '<strong class="font-semibold text-[#0F172A] font-mono text-[13px]">$1</strong>');
+        });
+
+        return applyHighlight(html, terms);
+      }
+
+      // 篩選條件比對邏輯
+      function matchesDept(item, targetDept) {
+        if (targetDept === 'ALL') return true;
+        if (item.deptKey === targetDept) return true;
+        if (targetDept === 'CRAFT') {
+          return item.id.startsWith('CRAFT-') || item.deptKey === 'Builder' || item.deptKey === 'MEP';
+        }
+        if (targetDept === 'MEP') {
+          return ['電力', '冷氣通風', '消防', '給排水'].includes(item.trade);
+        }
+        if (targetDept === 'Builder') {
+          return ['結構與間隔', '泥水防水', '木工間隔', '油漆天花'].includes(item.trade);
+        }
+        return false;
       }
 
       function matchesScope(item, targetScope) {
@@ -390,72 +617,38 @@
         return terms.every((t) => item.searchBlob.includes(t));
       }
 
-      function matchesDept(item, targetDept) {
-        if (targetDept === 'ALL') return true;
-        if (item.deptKey === targetDept) return true;
-        if (targetDept === 'CRAFT') {
-          return item.id.startsWith('CRAFT-') || item.deptKey === 'Builder' || item.deptKey === 'MEP';
-        }
-        if (targetDept === 'MEP') {
-          return ['電力', '冷氣通風', '消防', '給排水'].includes(item.trade);
-        }
-        if (targetDept === 'Builder') {
-          return ['結構與間隔', '泥水防水', '木工間隔', '油漆天花'].includes(item.trade);
-        }
-        return false;
-      }
-
+      // 取得最終符合的條目
       function getFilteredItems() {
-        const terms = state.query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-        return ALL_ITEMS.filter((item) => {
-          if (!matchesDept(item, state.dept)) return false;
-          if (state.trade !== 'ALL' && item.trade !== state.trade) return false;
-          if (!matchesScope(item, state.scope)) return false;
-          return matchesQuery(item, terms);
-        });
+        const terms = getSearchTerms();
+        return ALL_ITEMS.filter((item) => (
+          matchesDept(item, state.dept) &&
+          (state.trade === 'ALL' || item.trade === state.trade) &&
+          matchesScope(item, state.scope) &&
+          matchesQuery(item, terms)
+        ));
       }
 
-      function renderDeptButtons() {
-        const terms = state.query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      // 計算一級分類在目前 scope + query 下的數量（不受 trade 限制，避免互相鎖死）
+      function computeDeptCounts() {
+        const terms = getSearchTerms();
         const counts = {};
         DEPARTMENTS.forEach((d) => { counts[d.key] = 0; });
 
         ALL_ITEMS.forEach((item) => {
-          if (state.trade !== 'ALL' && item.trade !== state.trade) return;
           if (!matchesScope(item, state.scope)) return;
           if (!matchesQuery(item, terms)) return;
           DEPARTMENTS.forEach((d) => {
             if (matchesDept(item, d.key)) counts[d.key]++;
           });
         });
-
-        deptFilterEl.innerHTML = DEPARTMENTS.map((d) => {
-          const active = state.dept === d.key;
-          const count = counts[d.key] || 0;
-          const btnClass = active
-            ? 'bg-yellow-400 text-slate-950 border-yellow-300'
-            : 'bg-slate-900 text-slate-200 border-slate-700 hover:border-slate-500';
-          const badgeClass = active
-            ? 'bg-slate-950/20 text-slate-950'
-            : 'bg-slate-800 text-slate-400';
-
-          return `
-            <button
-              type="button"
-              data-dept="${d.key}"
-              class="dept-btn shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-full border text-xs font-extrabold transition active:scale-95 ${btnClass}"
-            >
-              <span>${d.label}</span>
-              <span class="px-1.5 rounded-full text-[10px] font-bold ${badgeClass}">${count}</span>
-            </button>
-          `;
-        }).join('');
+        return counts;
       }
 
-      function renderTradeButtons() {
-        const terms = state.query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-        const counts = {};
-        TRADES.forEach((t) => { counts[t.key] = 0; });
+      // 計算二級分類在目前 dept + scope + query 下的可用項目（只回傳數量 > 0）
+      function computeAvailableTrades() {
+        const terms = getSearchTerms();
+        const counts = { ALL: 0 };
+        TRADES.forEach((t) => { if (t.key !== 'ALL') counts[t.key] = 0; });
 
         ALL_ITEMS.forEach((item) => {
           if (!matchesDept(item, state.dept)) return;
@@ -465,56 +658,157 @@
           if (counts[item.trade] !== undefined) counts[item.trade]++;
         });
 
-        tradeFilterEl.innerHTML = TRADES.map((t) => {
-          const active = state.trade === t.key;
-          const count = counts[t.key] || 0;
+        // 僅保留 ALL 以及數量 > 0 的工種
+        return TRADES
+          .map((t) => ({ ...t, count: counts[t.key] || 0 }))
+          .filter((t) => t.key === 'ALL' || t.count > 0);
+      }
+
+      // 渲染側邊欄與手機版一級分類
+      function renderDeptNavigation() {
+        const counts = computeDeptCounts();
+
+        // 電腦版垂直側邊欄
+        desktopDeptList.innerHTML = DEPARTMENTS.map((d) => {
+          const active = state.dept === d.key;
+          const count = counts[d.key] || 0;
+          const rowClass = active
+            ? 'bg-blue-50 text-[#2563EB] font-semibold'
+            : count === 0
+              ? 'text-slate-400 hover:bg-slate-50'
+              : 'text-slate-700 hover:bg-slate-100 hover:text-[#0F172A]';
+          const countClass = active
+            ? 'text-[#2563EB] bg-blue-100/80'
+            : 'text-slate-400 bg-slate-100';
+
+          return `
+            <button
+              type="button"
+              data-dept="${d.key}"
+              class="dept-btn w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded text-[13px] transition text-left ${rowClass}"
+            >
+              <span class="truncate">${d.label}</span>
+              <span class="font-mono text-[11px] px-1.5 py-0.5 rounded shrink-0 ${countClass}">${count}</span>
+            </button>
+          `;
+        }).join('');
+
+        // 手機版橫向滑動列
+        mobileDeptList.innerHTML = DEPARTMENTS.map((d) => {
+          const active = state.dept === d.key;
+          const count = counts[d.key] || 0;
           const btnClass = active
-            ? 'bg-white text-slate-950 border-white'
-            : 'bg-slate-900 text-slate-300 border-slate-800 hover:border-slate-600';
+            ? 'bg-[#2563EB] text-white border-[#2563EB]'
+            : 'bg-white text-slate-700 border-slate-200 hover:border-slate-300';
           const badgeClass = active
-            ? 'bg-slate-900/15 text-slate-950'
-            : 'bg-slate-800 text-slate-400';
+            ? 'text-blue-100'
+            : 'text-slate-400';
+
+          return `
+            <button
+              type="button"
+              data-dept="${d.key}"
+              class="dept-btn shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1 rounded border text-xs font-medium transition ${btnClass}"
+            >
+              <span>${d.short}</span>
+              <span class="font-mono text-[11px] ${badgeClass}">${count}</span>
+            </button>
+          `;
+        }).join('');
+
+        updateScrollFade(mobileDeptList, mobileDeptWrap);
+      }
+
+      // 渲染側邊欄與手機版二級分類（只顯示數量 > 0 的有效工種）
+      function renderTradeNavigation() {
+        const availableTrades = computeAvailableTrades();
+
+        // 若目前選中的 trade 在新條件下數量為 0，自動退回 ALL（雙重防呆）
+        if (state.trade !== 'ALL' && !availableTrades.some((t) => t.key === state.trade)) {
+          state.trade = 'ALL';
+        }
+
+        const effectiveTradeCount = availableTrades.length - 1;
+        desktopTradeHint.textContent = `${effectiveTradeCount} 項`;
+
+        // 電腦版垂直列表
+        desktopTradeList.innerHTML = availableTrades.map((t) => {
+          const active = state.trade === t.key;
+          const rowClass = active
+            ? 'bg-slate-900 text-white font-medium'
+            : 'text-slate-600 hover:bg-slate-100 hover:text-[#0F172A]';
+          const countClass = active
+            ? 'text-slate-200 bg-slate-700'
+            : 'text-slate-400 bg-slate-100';
 
           return `
             <button
               type="button"
               data-trade="${t.key}"
-              class="trade-btn shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-xs font-bold transition active:scale-95 ${btnClass}"
+              class="trade-btn w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded text-[13px] transition text-left ${rowClass}"
             >
-              <span>${t.label}</span>
-              <span class="px-1 rounded text-[10px] font-bold ${badgeClass}">${count}</span>
+              <span class="truncate">${t.label}</span>
+              <span class="font-mono text-[11px] px-1.5 py-0.5 rounded shrink-0 ${countClass}">${t.count}</span>
             </button>
           `;
         }).join('');
+
+        // 手機版橫向列表（若僅有 ALL 則隱藏二級列避免佔位）
+        if (availableTrades.length <= 2) {
+          mobileTradeWrap.classList.add('hidden');
+        } else {
+          mobileTradeWrap.classList.remove('hidden');
+          mobileTradeList.innerHTML = availableTrades.map((t) => {
+            const active = state.trade === t.key;
+            const btnClass = active
+              ? 'bg-[#0F172A] text-white border-[#0F172A]'
+              : 'bg-slate-50 text-slate-600 border-slate-200';
+            const badgeClass = active ? 'text-slate-300' : 'text-slate-400';
+
+            return `
+              <button
+                type="button"
+                data-trade="${t.key}"
+                class="trade-btn shrink-0 inline-flex items-center gap-1 px-2.5 py-1 rounded border text-[11px] font-medium transition ${btnClass}"
+              >
+                <span>${t.label}</span>
+                <span class="font-mono text-[10px] ${badgeClass}">${t.count}</span>
+              </button>
+            `;
+          }).join('');
+          updateScrollFade(mobileTradeList, mobileTradeWrap);
+        }
       }
 
+      // 判斷單張卡片是否處於展開狀態
+      function isCardExpanded(id) {
+        const defaultExpanded = state.viewMode === 'expanded';
+        return state.toggledIds.has(id) ? !defaultExpanded : defaultExpanded;
+      }
+
+      // 渲染單張規格卡片
       function renderCard(item, terms) {
-        const deptStyle = DEPT_STYLES[item.deptKey] || DEPT_STYLES.DEFAULT;
-        const isCollapsed = state.collapsedIds.has(item.id);
-        const isHighRisk = item.deptKey === 'FSD' || item.deptKey === 'LD' || item.trade === '消防' || item.trade === '職安健' || item.id === 'REG-BD-001';
+        const deptBadgeStyle = DEPT_BADGE_STYLES[item.deptKey] || DEPT_BADGE_STYLES.DEFAULT;
+        const expanded = isCardExpanded(item.id);
+        const isCopied = state.copiedId === item.id;
 
         const scopeBadges = item.scopes.map((sc) => {
           const lower = sc.toLowerCase();
           const label = lower === 'residential' ? '住宅' : sc;
-          const style = lower.includes('office')
-            ? 'bg-slate-800 text-white'
-            : lower.includes('residential') || lower.includes('住宅')
-              ? 'bg-teal-100 text-teal-950 border border-teal-400'
-              : 'bg-slate-200 text-slate-900 border border-slate-300';
-          return `<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-extrabold ${style}">${escapeHtml(label)}</span>`;
+          return `<span class="inline-flex items-center px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600 text-[11px] font-medium">${escapeHtml(label)}</span>`;
         }).join('');
 
         const rulesHtml = item.keyRules.length
           ? `
-            <div class="space-y-1.5">
-              <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
-                核心法定要求與技術標準
+            <div class="space-y-2">
+              <div class="text-[11px] font-mono font-semibold uppercase tracking-wider text-slate-400">
+                SPECIFICATION &amp; STATUTORY REQUIREMENTS
               </div>
               <ul class="space-y-2">
                 ${item.keyRules.map((line) => `
-                  <li class="flex items-start gap-2 text-[14.5px] leading-relaxed font-semibold text-slate-900">
-                    <span class="mt-2 w-2 h-2 rounded-full bg-slate-900 shrink-0"></span>
-                    <span>${highlightText(line, terms)}</span>
+                  <li class="flex items-start gap-2.5 text-[14px] leading-relaxed text-slate-700">
+                    <span class="mt-[9px] w-1.5 h-1.5 rounded-[1px] bg-slate-400 shrink-0"></span>
+                    <span class="min-w-0">${formatRuleText(line, terms)}</span>
                   </li>
                 `).join('')}
               </ul>
@@ -522,154 +816,259 @@
           `
           : '';
 
-        const warningStyle = isHighRisk
-          ? 'bg-red-50 border-red-600 text-red-950'
-          : 'bg-amber-50 border-amber-500 text-amber-950';
-        const warningTitleStyle = isHighRisk ? 'text-red-800' : 'text-amber-900';
-
         const warningHtml = item.qcWarnings.length
           ? `
-            <div class="rounded-xl border-l-4 border-y border-r p-3 ${warningStyle}">
-              <div class="flex items-center gap-1.5 text-xs font-black tracking-wide mb-1 ${warningTitleStyle}">
-                <span>⚠️</span>
-                <span>驗收避坑與違法後果提醒</span>
-              </div>
-              <div class="space-y-1 text-[14px] leading-relaxed font-bold">
-                ${item.qcWarnings.map((w) => `<p>${highlightText(w, terms)}</p>`).join('')}
-              </div>
-            </div>
-          `
-          : '';
-
-        const tagsHtml = item.tags.length
-          ? `
-            <div class="flex flex-wrap gap-1.5 pt-0.5">
-              ${item.tags.map((tag) => `
-                <button
-                  type="button"
-                  data-kw="${escapeHtml(tag)}"
-                  class="kw-chip px-2 py-0.5 rounded-md bg-slate-100 border border-slate-300 text-[11px] font-bold text-slate-700 hover:bg-yellow-200 hover:text-slate-950 transition"
-                >#${highlightText(tag, terms)}</button>
-              `).join('')}
-            </div>
-          `
-          : '';
-
-        const officialLinkHtml = item.url
-          ? `
-            <div class="pt-1">
-              <a
-                href="${escapeHtml(item.url)}"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-yellow-300 font-extrabold text-sm shadow-sm active:scale-[0.99] transition"
-              >
-                <span>🔗 查看官方指引 / 法例</span>
-                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H18m0 0v4.5M18 6l-7.5 7.5M10.5 6H6a1.5 1.5 0 00-1.5 1.5v10.5A1.5 1.5 0 006 19.5h10.5a1.5 1.5 0 001.5-1.5v-4.5" />
+            <div class="rounded-md bg-[#FEF3C7] border border-amber-200 border-l-[3px] border-l-amber-600 px-3.5 py-3 text-[#92400E]">
+              <div class="flex items-center gap-1.5 text-xs font-bold tracking-wide mb-1">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" />
                 </svg>
-              </a>
+                <span>地盤驗收避坑與法規紅線</span>
+              </div>
+              <div class="space-y-1 text-[13.5px] leading-relaxed">
+                ${item.qcWarnings.map((w) => `<p>${highlightPlain(w, terms)}</p>`).join('')}
+              </div>
             </div>
           `
           : '';
 
-        return `
-          <article class="bg-white rounded-2xl border-2 border-slate-300 shadow-sm overflow-hidden">
-            <!-- 卡片頂部（單手點擊可展開/收合） -->
-            <div
-              data-toggle-id="${escapeHtml(item.id)}"
-              class="card-header cursor-pointer select-none p-3.5 sm:p-4 active:bg-slate-50"
-              role="button"
-              tabindex="0"
-              aria-expanded="${!isCollapsed}"
-            >
-              <div class="flex items-start justify-between gap-2 mb-2">
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-md border text-xs font-black tracking-wide ${deptStyle}">
-                    ${escapeHtml(item.department)}
-                  </span>
-                  <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 border border-slate-300 text-slate-900 text-[11px] font-extrabold">
-                    ${escapeHtml(item.trade)}
-                  </span>
-                  ${scopeBadges}
-                  <span class="text-[11px] font-mono font-bold text-slate-400">
-                    ${highlightText(item.id, terms)}
-                  </span>
-                </div>
-                <span class="text-slate-500 p-1 -mr-1 transition-transform shrink-0 ${isCollapsed ? '' : 'rotate-180'}" aria-hidden="true">
-                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                  </svg>
-                </span>
+        const footerBarHtml = (item.tags.length || item.url)
+          ? `
+            <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2.5">
+              <div class="flex flex-wrap gap-1.5">
+                ${item.tags.map((tag) => `
+                  <button
+                    type="button"
+                    data-kw="${escapeHtml(tag)}"
+                    class="kw-chip px-1.5 py-0.5 rounded bg-slate-50 border border-slate-200 text-[11px] font-mono text-slate-500 hover:border-[#2563EB] hover:text-[#2563EB] transition"
+                  >#${highlightPlain(tag, terms)}</button>
+                `).join('')}
               </div>
-
-              <!-- 中英文標題 -->
-              <h2 class="text-[17px] font-black text-slate-950 leading-snug">
-                ${highlightText(item.title, terms)}
-              </h2>
-
-              <!-- 法例章節與表格編號徽章 -->
-              ${item.codeRef ? `
-                <div class="mt-2.5">
-                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900 text-yellow-300 font-mono text-xs font-bold leading-snug">
-                    <span>📜</span>
-                    <span>${highlightText(item.codeRef, terms)}</span>
-                  </span>
-                </div>
+              ${item.url ? `
+                <a
+                  href="${escapeHtml(item.url)}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded border border-blue-200 bg-blue-50/70 hover:bg-blue-100 text-[#2563EB] text-xs font-semibold transition"
+                >
+                  <span>查看官方指引 / 法例</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H18m0 0v4.5M18 6l-7.5 7.5M10.5 6H6a1.5 1.5 0 00-1.5 1.5v10.5A1.5 1.5 0 006 19.5h10.5a1.5 1.5 0 001.5-1.5v-4.5" />
+                  </svg>
+                </a>
               ` : ''}
             </div>
+          `
+          : '';
 
-            <!-- 卡片詳細內容 -->
-            <div class="${isCollapsed ? 'hidden' : 'block'} px-3.5 sm:px-4 pb-4 pt-3 border-t border-slate-200 space-y-3 bg-white">
-              ${rulesHtml}
-              ${warningHtml}
-              ${tagsHtml}
-              ${officialLinkHtml}
+        const isCompactClosed = state.viewMode === 'compact' && !expanded;
+
+        return `
+          <article class="bg-white rounded-lg border border-[#E2E8F0] hover:border-slate-300 transition-colors overflow-hidden">
+            <!-- 條文標頭（工程圖紙圖框排版） -->
+            <div
+              data-toggle-id="${escapeHtml(item.id)}"
+              class="card-header cursor-pointer select-none ${isCompactClosed ? 'px-4 py-3' : 'px-4 py-3.5 sm:px-5 sm:py-4'} hover:bg-slate-50/60 transition-colors"
+              role="button"
+              tabindex="0"
+              aria-expanded="${expanded}"
+            >
+              <div class="flex items-start justify-between gap-3">
+                <div class="min-w-0 flex-1 space-y-1.5">
+                  <!-- 元資料標籤列 -->
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="font-mono text-[11px] font-semibold px-1.5 py-0.5 rounded bg-slate-900 text-white tracking-tight">
+                      ${highlightPlain(item.id, terms)}
+                    </span>
+                    <span class="inline-flex items-center px-1.5 py-0.5 rounded border text-[11px] font-semibold ${deptBadgeStyle}">
+                      ${escapeHtml(item.department)}
+                    </span>
+                    <span class="inline-flex items-center px-1.5 py-0.5 rounded bg-slate-50 border border-slate-200 text-slate-700 text-[11px] font-medium">
+                      ${escapeHtml(item.trade)}
+                    </span>
+                    ${scopeBadges}
+                  </div>
+
+                  <!-- 條文標題 -->
+                  <h2 class="${isCompactClosed ? 'text-[14.5px]' : 'text-[15.5px] sm:text-base'} font-bold text-[#0F172A] leading-snug">
+                    ${highlightPlain(item.title, terms)}
+                  </h2>
+
+                  <!-- 等寬法例／守則編號徽章 -->
+                  ${item.codeRef ? `
+                    <div class="pt-0.5">
+                      <span class="inline-flex items-center px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[11.5px] text-slate-700">
+                        ${highlightPlain(item.codeRef, terms)}
+                      </span>
+                    </div>
+                  ` : ''}
+                </div>
+
+                <!-- 右上角工具：一鍵複製條文 + 展開箭頭 -->
+                <div class="flex items-center gap-1 shrink-0 pt-0.5">
+                  <button
+                    type="button"
+                    data-copy-id="${escapeHtml(item.id)}"
+                    class="copy-btn inline-flex items-center gap-1 px-2 py-1 rounded border text-[11px] font-medium transition ${
+                      isCopied
+                        ? 'bg-emerald-50 border-emerald-300 text-emerald-700'
+                        : 'bg-white border-slate-200 text-slate-500 hover:border-[#2563EB] hover:text-[#2563EB]'
+                    }"
+                    title="複製此條例編號與核心要求（適合電郵 / 報告 / WhatsApp）"
+                  >
+                    ${isCopied ? `
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                      </svg>
+                      <span>已複製</span>
+                    ` : `
+                      <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                      </svg>
+                      <span class="hidden sm:inline">複製</span>
+                    `}
+                  </button>
+                  <span class="w-7 h-7 rounded flex items-center justify-center text-slate-400 transition-transform ${expanded ? 'rotate-180' : ''}" aria-hidden="true">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
             </div>
+
+            <!-- 展開詳細規格區 -->
+            ${expanded ? `
+              <div class="px-4 sm:px-5 pb-4 pt-3.5 border-t border-slate-100 space-y-3.5 bg-white">
+                ${rulesHtml}
+                ${warningHtml}
+                ${footerBarHtml}
+              </div>
+            ` : ''}
           </article>
         `;
       }
 
-      function render() {
-        renderDeptButtons();
-        renderTradeButtons();
+      // 複製單筆條文為乾淨純文字
+      function buildCopyPayload(item) {
+        const lines = [
+          `【${item.id}】${item.title}`,
+          `部門/分類：${item.department}｜工種：${item.trade}｜適用：${item.scopes.join(' / ')}`
+        ];
+        if (item.codeRef) lines.push(`法例/守則編號：${item.codeRef}`);
+        if (item.keyRules.length) {
+          lines.push('', '核心要求與技術標準：');
+          item.keyRules.forEach((r, i) => lines.push(`${i + 1}. ${r}`));
+        }
+        if (item.qcWarnings.length) {
+          lines.push('', `⚠️ 驗收避坑提醒：${item.qcWarnings.join(' ')}`);
+        }
+        if (item.url) lines.push('', `官方參考：${item.url}`);
+        return lines.join('\n');
+      }
 
+      function copyItemById(id) {
+        const item = ALL_ITEMS.find((x) => x.id === id);
+        if (!item) return;
+        const text = buildCopyPayload(item);
+
+        const markCopied = () => {
+          state.copiedId = id;
+          renderCardsOnly();
+          setTimeout(() => {
+            if (state.copiedId === id) {
+              state.copiedId = null;
+              renderCardsOnly();
+            }
+          }, 1800);
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(markCopied).catch(() => fallbackCopy(text, markCopied));
+        } else {
+          fallbackCopy(text, markCopied);
+        }
+      }
+
+      function fallbackCopy(text, onDone) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (_) {}
+        document.body.removeChild(ta);
+        onDone();
+      }
+
+      // 更新物業篩選按鈕樣式
+      function updateScopeUI() {
+        [desktopScopeFilter, mobileScopeFilter].forEach((container) => {
+          if (!container) return;
+          container.querySelectorAll('.scope-btn').forEach((btn) => {
+            const active = btn.dataset.scope === state.scope;
+            btn.className = active
+              ? 'scope-btn px-2 py-1 text-xs font-semibold rounded-sm transition bg-white text-[#2563EB] shadow-sm'
+              : 'scope-btn px-2 py-1 text-xs font-medium rounded-sm transition text-slate-600 hover:text-[#0F172A]';
+          });
+        });
+      }
+
+      // 更新閱讀模式按鈕樣式
+      function updateViewModeUI() {
+        const isCompact = state.viewMode === 'compact';
+        viewCompactBtn.className = isCompact
+          ? 'inline-flex items-center gap-1.5 px-2.5 h-full rounded text-xs font-semibold transition bg-white text-[#2563EB] shadow-sm'
+          : 'inline-flex items-center gap-1.5 px-2.5 h-full rounded text-xs font-medium transition text-slate-600 hover:text-[#0F172A]';
+        viewExpandedBtn.className = !isCompact
+          ? 'inline-flex items-center gap-1.5 px-2.5 h-full rounded text-xs font-semibold transition bg-white text-[#2563EB] shadow-sm'
+          : 'inline-flex items-center gap-1.5 px-2.5 h-full rounded text-xs font-medium transition text-slate-600 hover:text-[#0F172A]';
+      }
+
+      // 只重繪卡片與結果數（用於複製或展開收合時避免重置側邊欄）
+      function renderCardsOnly() {
         const filtered = getFilteredItems();
-        const terms = state.query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-        const hasFilter = Boolean(state.query.trim() || state.dept !== 'ALL' || state.trade !== 'ALL' || state.scope !== 'ALL');
-
-        clearSearchBtn.classList.toggle('hidden', state.query.length === 0);
-        resetFiltersBtn.classList.toggle('hidden', !hasFilter);
-        toggleAllBtn.textContent = state.allExpanded ? '全部收合' : '全部展開';
+        const terms = getSearchTerms();
 
         if (ALL_ITEMS.length === 0) {
-          resultSummaryEl.textContent = '資料庫目前為空 (data.js 尚未載入資料)';
-          toggleAllBtn.classList.add('hidden');
+          resultSummaryEl.textContent = '0 / 0 筆（尚未載入資料）';
           cardContainer.innerHTML = `
-            <div class="bg-white rounded-2xl border-2 border-dashed border-slate-400 p-6 text-center space-y-2">
-              <div class="text-3xl">📂</div>
-              <h2 class="text-base font-black text-slate-900">尚未載入法規資料</h2>
-              <p class="text-sm text-slate-600">請確認同目錄下的 <code class="font-mono font-bold">data.js</code> 已正確定義 <code class="font-mono font-bold">kbData</code>。</p>
+            <div class="bg-white rounded-lg border border-dashed border-slate-300 p-8 text-center space-y-2">
+              <div class="font-mono text-xs uppercase tracking-wider text-slate-400">NO DATA LOADED</div>
+              <h2 class="text-base font-bold text-[#0F172A]">尚未偵測到知識庫資料</h2>
+              <p class="text-sm text-slate-500">請確認同目錄下的 <code class="font-mono text-slate-800 bg-slate-100 px-1.5 py-0.5 rounded">data.js</code> 已定義 <code class="font-mono text-slate-800 bg-slate-100 px-1.5 py-0.5 rounded">window.KB_DATA</code>。</p>
             </div>
           `;
           return;
         }
 
-        toggleAllBtn.classList.remove('hidden');
-        resultSummaryEl.textContent = `顯示 ${filtered.length} / ${ALL_ITEMS.length} 筆法定指引`;
+        resultSummaryEl.textContent = `顯示 ${filtered.length} / ${ALL_ITEMS.length} 筆條文`;
+
+        // 更新麵包屑
+        const crumbs = [];
+        if (state.dept !== 'ALL') {
+          const dObj = DEPARTMENTS.find((d) => d.key === state.dept);
+          crumbs.push(dObj ? dObj.label : state.dept);
+        }
+        if (state.trade !== 'ALL') crumbs.push(state.trade);
+        if (state.scope !== 'ALL') crumbs.push(state.scope === 'Residential' ? '住宅' : state.scope);
+        activeBreadcrumbEl.innerHTML = crumbs.length
+          ? `<span class="text-slate-300">/</span> ${crumbs.map((c) => `<span class="px-1.5 py-0.5 rounded bg-slate-200/70 text-slate-700 font-medium text-[11px]">${escapeHtml(c)}</span>`).join('<span class="text-slate-300">›</span>')}`
+          : '';
 
         if (filtered.length === 0) {
           cardContainer.innerHTML = `
-            <div class="bg-white rounded-2xl border-2 border-slate-300 p-6 text-center space-y-3">
-              <div class="text-3xl">🔍</div>
-              <h2 class="text-base font-black text-slate-900">找不到符合條件的法規條目</h2>
-              <p class="text-sm text-slate-600">請嘗試切換部門、工程範疇或清除關鍵字。</p>
+            <div class="bg-white rounded-lg border border-slate-200 p-8 text-center space-y-3">
+              <div class="font-mono text-xs uppercase tracking-wider text-slate-400">0 RESULTS</div>
+              <h2 class="text-base font-bold text-[#0F172A]">找不到符合條件的法規或工藝條文</h2>
+              <p class="text-sm text-slate-500">請嘗試更換搜尋關鍵字，或一鍵重置所有篩選條件。</p>
               <button
                 type="button"
                 id="emptyResetBtn"
-                class="px-4 py-2 rounded-xl bg-slate-950 text-yellow-400 text-sm font-extrabold active:scale-95 transition"
+                class="px-3.5 py-2 rounded-md bg-[#2563EB] hover:bg-blue-700 text-white text-xs font-semibold transition"
               >
-                顯示全部條目
+                重置全部篩選
               </button>
             </div>
           `;
@@ -681,26 +1080,71 @@
         cardContainer.innerHTML = filtered.map((item) => renderCard(item, terms)).join('');
       }
 
-      function updateScopeButtonsUI() {
-        scopeFilterEl.querySelectorAll('.scope-btn').forEach((btn) => {
-          const active = btn.dataset.scope === state.scope;
-          btn.className = active
-            ? 'scope-btn px-2.5 py-1.5 text-xs font-bold rounded-md transition-colors bg-yellow-400 text-slate-950'
-            : 'scope-btn px-2.5 py-1.5 text-xs font-bold rounded-md transition-colors text-slate-300 hover:text-white';
-        });
+      // 完整渲染流程
+      function render() {
+        const hasFilter = Boolean(
+          state.query.trim() ||
+          state.dept !== 'ALL' ||
+          state.trade !== 'ALL' ||
+          state.scope !== 'ALL'
+        );
+
+        clearSearchBtn.classList.toggle('hidden', state.query.length === 0);
+        resetFiltersBtn.classList.toggle('hidden', !hasFilter);
+
+        updateScopeUI();
+        updateViewModeUI();
+        renderDeptNavigation();
+        renderTradeNavigation();
+        renderCardsOnly();
       }
 
+      // 重置全部篩選
       function resetAllFilters() {
         state.query = '';
         state.dept = 'ALL';
         state.trade = 'ALL';
         state.scope = 'ALL';
         searchInput.value = '';
-        updateScopeButtonsUI();
         render();
       }
 
-      // 事件綁定
+      // 手機版橫向捲動漸層控制 + 拖曳滑動支援
+      function updateScrollFade(scroller, wrap) {
+        if (!scroller || !wrap) return;
+        const maxScroll = scroller.scrollWidth - scroller.clientWidth;
+        wrap.classList.toggle('can-scroll-left', scroller.scrollLeft > 4);
+        wrap.classList.toggle('at-scroll-end', maxScroll <= 4 || scroller.scrollLeft >= maxScroll - 4);
+      }
+
+      function enableDragScroll(scroller, wrap) {
+        if (!scroller) return;
+        let isDown = false;
+        let startX = 0;
+        let scrollLeft = 0;
+
+        scroller.addEventListener('scroll', () => updateScrollFade(scroller, wrap), { passive: true });
+        window.addEventListener('resize', () => updateScrollFade(scroller, wrap));
+
+        scroller.addEventListener('mousedown', (e) => {
+          isDown = true;
+          startX = e.pageX - scroller.offsetLeft;
+          scrollLeft = scroller.scrollLeft;
+        });
+        scroller.addEventListener('mouseleave', () => { isDown = false; });
+        scroller.addEventListener('mouseup', () => { isDown = false; });
+        scroller.addEventListener('mousemove', (e) => {
+          if (!isDown) return;
+          e.preventDefault();
+          const x = e.pageX - scroller.offsetLeft;
+          scroller.scrollLeft = scrollLeft - (x - startX) * 1.4;
+        });
+      }
+
+      enableDragScroll(mobileDeptList, mobileDeptWrap);
+      enableDragScroll(mobileTradeList, mobileTradeWrap);
+
+      // 事件監聽：即時搜尋
       searchInput.addEventListener('input', (e) => {
         state.query = e.target.value;
         render();
@@ -713,43 +1157,64 @@
         render();
       });
 
-      deptFilterEl.addEventListener('click', (e) => {
+      resetFiltersBtn.addEventListener('click', resetAllFilters);
+
+      // 事件監聽：切換一級分類 -> 強制重置二級分類為 ALL（防止交叉死結）
+      function handleDeptClick(e) {
         const btn = e.target.closest('.dept-btn');
         if (!btn) return;
-        state.dept = btn.dataset.dept;
+        const nextDept = btn.dataset.dept;
+        state.dept = nextDept;
+        state.trade = 'ALL'; // Smart Cascading Filter: 自動重置二級分類
         render();
-      });
+      }
+      desktopDeptList.addEventListener('click', handleDeptClick);
+      mobileDeptList.addEventListener('click', handleDeptClick);
 
-      tradeFilterEl.addEventListener('click', (e) => {
+      // 事件監聽：切換二級分類
+      function handleTradeClick(e) {
         const btn = e.target.closest('.trade-btn');
         if (!btn) return;
         state.trade = btn.dataset.trade;
         render();
-      });
+      }
+      desktopTradeList.addEventListener('click', handleTradeClick);
+      mobileTradeList.addEventListener('click', handleTradeClick);
 
-      scopeFilterEl.addEventListener('click', (e) => {
+      // 事件監聽：物業適用範圍
+      function handleScopeClick(e) {
         const btn = e.target.closest('.scope-btn');
         if (!btn) return;
         state.scope = btn.dataset.scope;
-        updateScopeButtonsUI();
+        render();
+      }
+      desktopScopeFilter.addEventListener('click', handleScopeClick);
+      mobileScopeFilter.addEventListener('click', handleScopeClick);
+
+      // 事件監聽：閱讀模式切換（緊湊清單 vs 完整展開）
+      viewCompactBtn.addEventListener('click', () => {
+        state.viewMode = 'compact';
+        state.toggledIds.clear();
+        render();
+      });
+      viewExpandedBtn.addEventListener('click', () => {
+        state.viewMode = 'expanded';
+        state.toggledIds.clear();
         render();
       });
 
-      resetFiltersBtn.addEventListener('click', resetAllFilters);
-
-      toggleAllBtn.addEventListener('click', () => {
-        state.allExpanded = !state.allExpanded;
-        if (state.allExpanded) {
-          state.collapsedIds.clear();
-        } else {
-          ALL_ITEMS.forEach((item) => state.collapsedIds.add(item.id));
-        }
-        render();
-      });
-
+      // 事件監聽：卡片區（複製按鈕、關鍵字標籤、展開/收合）
       cardContainer.addEventListener('click', (e) => {
+        const copyBtn = e.target.closest('.copy-btn');
+        if (copyBtn) {
+          e.stopPropagation();
+          copyItemById(copyBtn.dataset.copyId);
+          return;
+        }
+
         const kwBtn = e.target.closest('.kw-chip');
         if (kwBtn) {
+          e.stopPropagation();
           state.query = kwBtn.dataset.kw || '';
           searchInput.value = state.query;
           render();
@@ -760,22 +1225,25 @@
         const header = e.target.closest('.card-header');
         if (!header) return;
         const id = header.dataset.toggleId;
-        if (state.collapsedIds.has(id)) {
-          state.collapsedIds.delete(id);
+        if (state.toggledIds.has(id)) {
+          state.toggledIds.delete(id);
         } else {
-          state.collapsedIds.add(id);
+          state.toggledIds.add(id);
         }
-        render();
+        renderCardsOnly();
       });
 
+      // 鍵盤無障礙展開/收合
       cardContainer.addEventListener('keydown', (e) => {
         if (e.key !== 'Enter' && e.key !== ' ') return;
+        if (e.target.closest('.copy-btn')) return;
         const header = e.target.closest('.card-header');
         if (!header) return;
         e.preventDefault();
         header.click();
       });
 
+      // 返回頂部按鈕
       window.addEventListener('scroll', () => {
         scrollTopBtn.classList.toggle('hidden', window.scrollY < 320);
       }, { passive: true });
@@ -784,6 +1252,7 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
+      // 初始渲染
       render();
     })();
   </script>
